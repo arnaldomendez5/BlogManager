@@ -1,26 +1,54 @@
 import subprocess
 
 
+def ejecutar(comando):
+    resultado = subprocess.run(
+        comando,
+        capture_output=True,
+        text=True
+    )
+
+    if resultado.returncode != 0:
+        print("\n❌ Error:")
+        print(resultado.stderr)
+        return False
+
+    return True
+
+
 def publicar_github():
     print("\n=== PUBLICAR EN GITHUB ===")
 
-    confirmar = input("¿Desea subir los cambios? (s/n): ")
+    cambios = subprocess.run(
+        ["git", "status", "--porcelain"],
+        capture_output=True,
+        text=True
+    )
 
-    if confirmar.lower() != "s":
-        print("Cancelado.")
+    if cambios.stdout.strip() == "":
+        print("\n✓ No hay cambios para publicar.")
         return
+
+    print("\nCambios detectados:")
+    print(cambios.stdout)
+
+    mensaje = input(
+        "\nMensaje del commit: "
+    )
+
+    if mensaje.strip() == "":
+        mensaje = "Actualización del blog"
 
     comandos = [
         ["git", "add", "."],
-        ["git", "commit", "-m", "Actualización automática del blog"],
+        ["git", "commit", "-m", mensaje],
         ["git", "push"]
     ]
 
     for comando in comandos:
-        resultado = subprocess.run(comando)
+        print("\nEjecutando:", " ".join(comando))
 
-        if resultado.returncode != 0:
-            print("Error ejecutando:", " ".join(comando))
+        if not ejecutar(comando):
             return
 
-    print("\n✓ Blog actualizado en GitHub")
+    print("\n✓ Blog publicado correctamente en GitHub")
