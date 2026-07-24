@@ -1,6 +1,8 @@
 from generador.entrada import nueva_entrada
 from generador.editor import editar_entrada
 from generador.eliminar import eliminar_entrada
+from generador.preview import vista_previa
+
 
 def mostrar_menu():
     print("\n" + "=" * 45)
@@ -9,8 +11,9 @@ def mostrar_menu():
     print("1. Nueva entrada")
     print("2. Editar entrada")
     print("3. Eliminar entrada")
-    print("4. Configuración")
-    print("5. Salir")
+    print("4. Vista previa")
+    print("5. Configuración")
+    print("6. Salir")
     print("=" * 45)
 
 
@@ -30,9 +33,12 @@ def main():
             eliminar_entrada()
 
         elif opcion == "4":
-            print("\nConfiguración (próximamente).")
+            vista_previa()
 
         elif opcion == "5":
+            print("\nConfiguración (próximamente).")
+
+        elif opcion == "6":
             print("\nHasta luego.")
             break
 
