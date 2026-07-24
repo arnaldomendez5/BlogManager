@@ -2,7 +2,7 @@ from generador.entrada import nueva_entrada
 from generador.editor import editar_entrada
 from generador.eliminar import eliminar_entrada
 from generador.preview import vista_previa
-
+from github import publicar_github
 
 def mostrar_menu():
     print("\n" + "=" * 45)
@@ -13,7 +13,8 @@ def mostrar_menu():
     print("3. Eliminar entrada")
     print("4. Vista previa")
     print("5. Configuración")
-    print("6. Salir")
+    print("6. Publicar en GitHub")
+    print("7. Salir")
     print("=" * 45)
 
 
@@ -39,6 +40,9 @@ def main():
             print("\nConfiguración (próximamente).")
 
         elif opcion == "6":
+            publicar_github()
+
+        elif opcion == "7":
             print("\nHasta luego.")
             break
 
